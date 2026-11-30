@@ -22,31 +22,38 @@ include(FetchContent)
 
 FetchContent_Declare(
     NuGetCMakePackage
-    GIT_REPOSITORY https://github.com/ssparach/NuGetCMakePackage
-    GIT_TAG develop
+    GIT_REPOSITORY https://github.com/microsoft/NuGetCMakePackage
+    GIT_TAG 3e3a20f6e9d1203a71984410cd2137719c5e2d2b
 )
 
 FetchContent_MakeAvailable(NuGetCMakePackage)
+
+#----------------------------------------------------------------------------------------------------------------------
+# These samples illustrate individual component usage — picking and choosing between the
+# NuGet packages shipped as part of the WindowsAppSDK. If you want the entirety of the
+# WindowsAppSDK pulled in via a single dependency, see the Metapackage sample for a
+# better illustration of that use case.
+#----------------------------------------------------------------------------------------------------------------------
 
 add_nuget_packages(
     CONFIG_FILE ${CMAKE_SOURCE_DIR}/nuget.config
     LOCK_FILE ${CMAKE_SOURCE_DIR}/packages.lock.json
     FRAMEWORK native
     PACKAGES
-        Microsoft.Windows.CppWinRT 2.0.250303.1
-        Microsoft.WindowsAppSDK.Base 2.0.5-experimental2
-        Microsoft.WindowsAppSDK.Foundation 2.0.19-experimental
-        Microsoft.WindowsAppSDK.InteractiveExperiences 2.0.11-experimental
-        Microsoft.WindowsAppSDK.DWrite 2.0.2-experimental
-        Microsoft.WindowsAppSDK.Runtime 2.0.0-experimental7
-        Microsoft.WindowsAppSDK.Widgets 2.0.4-experimental
-        Microsoft.WindowsAppSDK.AI 2.0.179-experimental
-        Microsoft.WindowsAppSDK.ML 2.0.325-experimental
-        Microsoft.Web.WebView2 1.0.3719.77
-        Microsoft.WindowsAppSDK.WinUI 2.0.10-experimental
+        Microsoft.Windows.CppWinRT 3.0.260818.1
+        Microsoft.WindowsAppSDK.Base 2.7.1-experimental
+        Microsoft.WindowsAppSDK.Foundation 2.7.1-experimental
+        Microsoft.WindowsAppSDK.InteractiveExperiences 2.7.1-experimental
+        Microsoft.WindowsAppSDK.DWrite 2.7.1-experimental
+        Microsoft.WindowsAppSDK.Runtime 2.7.1-experimental
+        Microsoft.WindowsAppSDK.Widgets 2.7.1-experimental
+        Microsoft.WindowsAppSDK.AI 2.7.1-experimental
+        Microsoft.WindowsAppSDK.ML 2.7.1-experimental
+        Microsoft.WindowsAppSDK.WinUI 2.7.1-experimental
 )
 
 find_package(Microsoft.WindowsAppSDK.Base CONFIG REQUIRED)
+find_package(Microsoft.WindowsAppSDK.Runtime CONFIG REQUIRED)
 find_package(Microsoft.WindowsAppSDK.Foundation CONFIG REQUIRED)
 find_package(Microsoft.WindowsAppSDK.InteractiveExperiences CONFIG REQUIRED)
 find_package(Microsoft.WindowsAppSDK.DWrite CONFIG REQUIRED)
@@ -59,41 +66,13 @@ find_package(Microsoft.WindowsAppSDK.WinUI CONFIG REQUIRED)
 include(${CMAKE_SOURCE_DIR}/Configuration.cmake)
 link_libraries(Configuration)
 
-# Macro to copy runtime DLLs to the output directory
-macro(post_build_runtime_dll_copy target_name)
-    if(WIN32)
-        add_custom_command(TARGET ${target_name} POST_BUILD
-            COMMAND "${CMAKE_COMMAND};-E;$<IF:$<BOOL:$<TARGET_RUNTIME_DLLS:${target_name}>>,copy;$<TARGET_RUNTIME_DLLS:${target_name}>;$<TARGET_FILE_DIR:${target_name}>,true>"
-            COMMAND_EXPAND_LISTS
-        )
-    endif()
-endmacro()
-
-# For pure WinRT components (Widgets, AI, WinUI) that have no import libraries (.lib).
-# These components store DLL paths in a custom INTERFACE_SELFCONTAINED_RUNTIME_DLLS property instead. This macro
-# reads that property and copies the DLLs via post-build commands.
-macro(post_build_selfcontained_dll_copy target_name)
-    foreach(_sc_target
-        Microsoft.WindowsAppSDK.Widgets_SelfContained
-        Microsoft.WindowsAppSDK.AI_SelfContained
-        Microsoft.WindowsAppSDK.ML_SelfContained
-        Microsoft.WindowsAppSDK.WinUI_SelfContained
-    )
-        if(TARGET ${_sc_target})
-            get_property(_sc_dlls TARGET ${_sc_target} PROPERTY INTERFACE_SELFCONTAINED_RUNTIME_DLLS)
-            if(_sc_dlls)
-                foreach(_dll IN LISTS _sc_dlls)
-                    add_custom_command(TARGET ${target_name} POST_BUILD
-                        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${_dll}" "$<TARGET_FILE_DIR:${target_name}>"
-                    )
-                endforeach()
-            endif()
-        endif()
-    endforeach()
-endmacro()
+# Post-build helpers are provided by
+# Microsoft.WindowsAppSDK.Base via WindowsAppSDKHelpers.cmake.
 
 # Subdirectories
 add_subdirectory(UnpackagedSelfContained)
 add_subdirectory(UnpackagedFrameworkDependent)
 add_subdirectory(PackagedSelfContained)
 add_subdirectory(PackagedFrameworkDependent)
+
+
