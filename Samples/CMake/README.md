@@ -23,7 +23,7 @@ These samples demonstrate how to consume Windows App SDK NuGet packages from CMa
 | [UnpackagedFrameworkDependent](UnpackagedFrameworkDependent/) | Framework-Dependent | None | DLLs loaded from the installed WinAppSDK Framework package. Bootstrap auto-init locates the framework at startup. |
 | [PackagedSelfContained](PackagedSelfContained/) | Self-Contained | MSIX | Runtime DLLs bundled with MSIX package identity. |
 | [PackagedFrameworkDependent](PackagedFrameworkDependent/) | Framework-Dependent | MSIX | Framework package declared as a PackageDependency in AppxManifest.xml. DeploymentManager auto-init enabled. |
-| [MetapackageFrameworkDependent](MetapackageFrameworkDependent/) | Framework-Dependent | MSIX | Same as PackagedFrameworkDependent but uses the single `Microsoft.WindowsAppSDK` metapackage instead of listing individual component packages. |
+| [Metapackage](Metapackage/) | All four of the above | None and MSIX | The same four deployment variants, consuming the single `Microsoft.WindowsAppSDK` metapackage with one `find_package(Microsoft.WindowsAppSDK)` and `target_link_libraries(... Microsoft.WindowsAppSDK)` instead of listing individual component packages. |
 
 ---
 
@@ -62,15 +62,15 @@ The four deployment matrix samples share a root `CMakeLists.txt` with presets.
 
 > **Before building:** Review `CMakePresets.json` and update the `binaryDir` field to control where build output is generated. The default uses a sample path (`D:\b\nx64`).
 
-### Metapackage Sample (standalone)
+### Metapackage Samples (4 apps)
 
-The metapackage sample has its own `CMakeLists.txt` and presets.
+The four metapackage variants share their own `CMakeLists.txt` and presets under `Metapackage`.
 
 1. Open an x64 Developer Command Prompt (same as above).
 
-2. **Navigate to the metapackage sample:**
+2. **Navigate to the metapackage samples:**
    ```
-   cd Samples\CMake\MetapackageFrameworkDependent
+   cd Samples\CMake\Metapackage
    ```
 
 3. **Configure:**
@@ -107,8 +107,9 @@ Packaged apps require MSIX registration before launching. Use the provided `Laun
 # PackagedFrameworkDependent
 .\Launch-PackagedApp.ps1 -AppxManifestPath D:\b\nx64\PackagedFrameworkDependent\Debug\AppxManifest.xml -PackageNameFilter *CMake-PackagedFrameworkDependent*
 
-# MetapackageFrameworkDependent (from the CMake root directory)
-.\Launch-PackagedApp.ps1 -AppxManifestPath D:\b\meta-nx64\Debug\AppxManifest.xml -PackageNameFilter *CMake-MetapackageFrameworkDependent*
+# Metapackage variants (from the CMake root directory)
+.\Launch-PackagedApp.ps1 -AppxManifestPath D:\b\meta-nx64\PackagedSelfContained\Debug\AppxManifest.xml -PackageNameFilter *CMake-Metapackage-PackagedSelfContained*
+.\Launch-PackagedApp.ps1 -AppxManifestPath D:\b\meta-nx64\PackagedFrameworkDependent\Debug\AppxManifest.xml -PackageNameFilter *CMake-Metapackage-PackagedFrameworkDependent*
 ```
 
 To unregister a packaged app after testing:
@@ -131,7 +132,7 @@ This script builds, registers, launches, and verifies all 4 deployment matrix ap
 
 ### CMake Support in Windows App SDK
 
-These samples use [NuGetCMakePackage](https://github.com/mschofie/NuGetCMakePackage), an open-source CMake module fetched via `FetchContent`. It provides `add_nuget_packages()` which downloads and restores NuGet packages at configure time. Each Windows App SDK NuGet package embeds a cmake config at `build/cmake/<package>-config.cmake` that is automatically probed via `find_package()`.
+These samples use [NuGetCMakePackage](https://github.com/microsoft/NuGetCMakePackage), an open-source CMake module fetched via `FetchContent`. It provides `add_nuget_packages()` which downloads and restores NuGet packages at configure time. Each Windows App SDK NuGet package embeds a cmake config at `build/cmake/<package>-config.cmake` that is automatically probed via `find_package()`.
 
 The following capabilities are provided by the Windows App SDK cmake configs embedded in each NuGet package:
 
@@ -164,7 +165,7 @@ add_nuget_packages(
 )
 ```
 
-Alternatively, the **MetapackageFrameworkDependent** sample shows that you can list only `Microsoft.WindowsAppSDK` and all component packages are pulled transitively. Individual `find_package()` calls per component are still required.
+Alternatively, the **Metapackage** samples show that you can list only `Microsoft.WindowsAppSDK`: all component packages are pulled transitively, and a single `find_package(Microsoft.WindowsAppSDK CONFIG REQUIRED)` makes every component available.
 
 ---
 
@@ -287,7 +288,7 @@ Samples/CMake/
 ├── UnpackagedFrameworkDependent/          # Framework-dependent, no MSIX
 ├── PackagedSelfContained/                 # Self-contained with MSIX identity
 ├── PackagedFrameworkDependent/            # Framework-dependent with MSIX identity
-└── MetapackageFrameworkDependent/         # Standalone sample using the metapackage
+└── Metapackage/                           # The four variants above, using the metapackage
 ```
 
 ---

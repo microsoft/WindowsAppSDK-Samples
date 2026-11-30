@@ -11,10 +11,7 @@
             "displayName": "Visual Studio 2022 x64",
             "generator": "Visual Studio 17 2022",
             "architecture": "x64",
-            "binaryDir": "D:/b/meta-vs64",
-            "cacheVariables": {
-                "FETCHCONTENT_SOURCE_DIR_NUGETCMAKEPACKAGE": "D:/UndockedProjects/NugetCMakePackage"
-            }
+            "binaryDir": "D:/b/meta-vs64"
         },
         {
             "name": "ninja-x64",
@@ -22,8 +19,7 @@
             "generator": "Ninja Multi-Config",
             "binaryDir": "D:/b/meta-nx64",
             "cacheVariables": {
-                "CMAKE_OBJECT_PATH_MAX": "1000",
-                "FETCHCONTENT_SOURCE_DIR_NUGETCMAKEPACKAGE": "D:/UndockedProjects/NugetCMakePackage"
+                "CMAKE_OBJECT_PATH_MAX": "1000"
             }
         }
     ],

@@ -34,8 +34,8 @@ include(FetchContent)
 
 FetchContent_Declare(
     NuGetCMakePackage
-    GIT_REPOSITORY https://github.com/mschofie/NuGetCMakePackage
-    GIT_TAG develop
+    GIT_REPOSITORY https://github.com/microsoft/NuGetCMakePackage
+    GIT_TAG 3e3a20f6e9d1203a71984410cd2137719c5e2d2b
 )
 
 FetchContent_MakeAvailable(NuGetCMakePackage)
@@ -45,8 +45,8 @@ add_nuget_packages(
     LOCK_FILE ${CMAKE_SOURCE_DIR}/packages.lock.json
     FRAMEWORK native
     PACKAGES
-        Microsoft.Windows.CppWinRT 2.0.251203.1
-        Microsoft.WindowsAppSDK 2.0.0-experimental7
+        Microsoft.Windows.CppWinRT 3.0.260818.1
+        Microsoft.WindowsAppSDK 2.7.1-experimental
 )
 
 # Single find_package — the metapackage's umbrella config materializes every component.
