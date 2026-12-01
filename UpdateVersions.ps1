@@ -2,9 +2,11 @@
 .SYNOPSIS
     Updates WinAppSDK-related package references across the samples to a specified version.
 .DESCRIPTION
-    Ensures the requested Microsoft.WindowsAppSDK NuGet package (and key dependencies) is available locally,
-    then rewrites packages.config, project files, and Directory.Packages.props entries so they all target the
-    provided version. This script is intended to be the single place to bump WinAppSDK versions in the repo.
+    Ensures the requested Microsoft.WindowsAppSDK NuGet package and its
+    dependencies are available locally, then updates WindowsAppSDKVersion
+    and matching PackageVersion entries in Directory.Packages.props files.
+    This script is intended to be the single place to bump WinAppSDK
+    versions in the repo.
 .PARAMETER WinAppSDKVersion
     Version of Microsoft.WindowsAppSDK to apply (for example, 1.8.251106002). You can discover the latest
     stable, servicing, or preview versions at https://www.nuget.org/packages/Microsoft.WindowsAppSDK/.

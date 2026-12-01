@@ -27,9 +27,10 @@ packages:
 - Experimental packages also build the Image Foreground Extractor extension.
 
 Experimental scenarios are separate projects under `Extensions`. Stable builds
-do not reference or build those projects. The Shell conditionally links each
-extension's `ShellExtension.cs` file, so navigation is composed at compile time
-without runtime discovery.
+do not reference or build those projects. The main app conditionally links each
+extension's navigation registration file (for example,
+`ImageForegroundExtractorNavigation.cs`), so navigation is composed at compile
+time without runtime discovery.
 
 ## Prerequisites
 

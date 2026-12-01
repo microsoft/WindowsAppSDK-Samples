@@ -15,7 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="ShellExtension.cs" />
+    <Compile Remove="ImageForegroundExtractorNavigation.cs" />
     <ProjectReference Include="..\..\Shared\WindowsAISample.Shared.csproj">
       <SetPlatform>Platform=AnyCPU</SetPlatform>
       <AdditionalProperties>Platform=AnyCPU</AdditionalProperties>
