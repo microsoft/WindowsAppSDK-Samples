@@ -72,32 +72,32 @@ If you're just interested in code snippets for certain areas, and you don't want
 
 A custom runtime class that represents a photo.
 
-* [Photo.idl](PhotoEditor/cpp-winui/PhotoEditor/Photo.idl)
-  * [Photo.h](PhotoEditor/cpp-winui/PhotoEditor/Photo.h)
-  * [Photo.cpp](PhotoEditor/cpp-winui/PhotoEditor/Photo.cpp)
+* [Project.idl](cpp-winui/PhotoEditor/Project.idl)
+  * [Photo.h](cpp-winui/PhotoEditor/Photo.h)
+  * [Photo.cpp](cpp-winui/PhotoEditor/Photo.cpp)
 
 The main page, which loads the photos from the Pictures Library and displays a tiled thumbnail view.
 
-* [MainPage.xaml](PhotoEditor/cpp-winui/PhotoEditor/MainPage.xaml)
-  * [MainPage.idl](PhotoEditor/cpp-winui/PhotoEditor/MainPage.idl)
-  * [MainPage.h](PhotoEditor/cpp-winui/PhotoEditor/MainPage.h)
-  * [MainPage.cpp](PhotoEditor/cpp-winui/PhotoEditor/MainPage.cpp)
+* [MainPage.xaml](cpp-winui/PhotoEditor/MainPage.xaml)
+  * [Project.idl](cpp-winui/PhotoEditor/Project.idl)
+  * [MainPage.xaml.h](cpp-winui/PhotoEditor/MainPage.xaml.h)
+  * [MainPage.xaml.cpp](cpp-winui/PhotoEditor/MainPage.xaml.cpp)
 
 Tapping a photo from the **MainPage** thumbnail view takes you to the photo editor page, where Win2D effects are toggled, set, and chained together.
 
-* [DetailPage.xaml](PhotoEditor/cpp-winui/PhotoEditor/DetailPage.xaml)
-  * [DetailPage.idl](PhotoEditor/cpp-winui/PhotoEditor/DetailPage.idl)
-  * [DetailPage.h](PhotoEditor/cpp-winui/PhotoEditor/DetailPage.h)
-  * [DetailPage.cpp](PhotoEditor/cpp-winui/PhotoEditor/DetailPage.cpp)
+* [DetailPage.xaml](cpp-winui/PhotoEditor/DetailPage.xaml)
+  * [Project.idl](cpp-winui/PhotoEditor/Project.idl)
+  * [DetailPage.xaml.h](cpp-winui/PhotoEditor/DetailPage.xaml.h)
+  * [DetailPage.xaml.cpp](cpp-winui/PhotoEditor/DetailPage.xaml.cpp)
 
 ## Code at a glance (C#)
 
 If you're just interested in code snippets for certain areas and don't want to browse or run the full sample, check out the following files for examples of some highlighted features:
 
-* Layout: see [MainPage.xaml](PhotoEditor/cs-winui/MainPage.xaml) and [DetailPage.xaml](PhotoEditor/cs-winui/DetailPage.xaml)
-* Data binding with x:Bind: see ImageGridView_DefaultItemTemplate in [MainPage.xaml](PhotoEditor/cs-winui/MainPage.xaml)
-* Styling and customization: see FancySliderControlTemplate in [DetailPage.xaml](PhotoEditor/cs-winui/DetailPage.xaml)
-* Image effects: see code starting with  InitializeEffects in [DetailPage.xaml.cs](PhotoEditor/cs-winui/DetailPage.xaml.cs)
+* Layout: see [MainPage.xaml](cs-winui/MainPage.xaml) and [DetailPage.xaml](cs-winui/DetailPage.xaml)
+* Data binding with x:Bind: see ImageGridView_DefaultItemTemplate in [MainPage.xaml](cs-winui/MainPage.xaml)
+* Styling and customization: see FancySliderControlTemplate in [DetailPage.xaml](cs-winui/DetailPage.xaml)
+* Image effects: see code starting with  InitializeEffects in [DetailPage.xaml.cs](cs-winui/DetailPage.xaml.cs)
 
 ## Related documentation and code samples
 
