@@ -43,12 +43,14 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="{x:Bind local:VideoScalerStrings.Input}" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <TextBlock x:Name="InputDimensions" />
-                    <Image x:Name="InputImage" Stretch="Uniform" MaxHeight="400" />
+                    <Image x:Name="InputImage" Stretch="Uniform" MaxHeight="400"
+                           AutomationProperties.Name="{x:Bind local:VideoScalerStrings.Input}" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Spacing="8">
                     <TextBlock Text="{x:Bind local:VideoScalerStrings.Output}" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <TextBlock x:Name="OutputDimensions" />
-                    <Image x:Name="OutputImage" Stretch="Uniform" MaxHeight="400" />
+                    <Image x:Name="OutputImage" Stretch="Uniform" MaxHeight="400"
+                           AutomationProperties.Name="{x:Bind local:VideoScalerStrings.Output}" />
                 </StackPanel>
             </Grid>
             <controls:CodeBlockControl SourceFile="Examples/VideoScalerExperimental.cs.txt" />
