@@ -19,10 +19,13 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         rootFrame.DataContext = new CopilotRootViewModel();
         AddImageForegroundExtractor();
+        AddVideoScalerExperimental();
         rootFrame.Navigate(typeof(LanguageModelPage));
     }
 
     partial void AddImageForegroundExtractor();
+
+    partial void AddVideoScalerExperimental();
 
     private void AddFeature(string title, Symbol icon, Type pageType)
     {

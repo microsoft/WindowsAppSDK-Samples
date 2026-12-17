@@ -80,18 +80,33 @@
              CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(WindowsAppSDKVersion)' == '2.6.6-experimental'">
+    <Compile Include="Extensions\VideoScaler\VideoScalerNavigation.cs"
+             Link="Extensions\VideoScaler\VideoScalerNavigation.cs" />
+    <ProjectReference Include="Extensions\VideoScaler\WindowsAISample.Ext.VideoScaler.csproj">
+      <SetPlatform>Platform=AnyCPU</SetPlatform>
+      <AdditionalProperties>Platform=AnyCPU</AdditionalProperties>
+    </ProjectReference>
+    <Content Include="Extensions\VideoScaler\Examples\*.cs.txt"
+             Link="Examples\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
-    <ExtensionRequiringExperimentalApis Include="ImageForegroundExtractor" />
+    <InactiveExtension Include="ImageForegroundExtractor"
+                       Condition="'$(ExperimentalApisAvailable)' != 'true'" />
+    <InactiveExtension Include="VideoScaler"
+                       Condition="'$(WindowsAppSDKVersion)' != '2.6.6-experimental'" />
   </ItemGroup>
 
   <Target Name="RemoveStaleExtensionOutputs"
           BeforeTargets="CopyFilesToOutputDirectory"
-          Condition="'$(ExperimentalApisAvailable)' != 'true'">
+          Condition="'@(InactiveExtension)' != ''">
     <ItemGroup>
-      <StaleExtensionFile Include="@(ExtensionRequiringExperimentalApis -> '$(TargetDir)WindowsAISample.Ext.%(Identity).dll')" />
-      <StaleExtensionFile Include="@(ExtensionRequiringExperimentalApis -> '$(TargetDir)WindowsAISample.Ext.%(Identity).pdb')" />
-      <StaleExtensionFile Include="@(ExtensionRequiringExperimentalApis -> '$(TargetDir)WindowsAISample.Ext.%(Identity).pri')" />
-      <StaleExtensionDirectory Include="@(ExtensionRequiringExperimentalApis -> '$(TargetDir)WindowsAISample.Ext.%(Identity)')" />
+      <StaleExtensionFile Include="@(InactiveExtension -> '$(TargetDir)WindowsAISample.Ext.%(Identity).dll')" />
+      <StaleExtensionFile Include="@(InactiveExtension -> '$(TargetDir)WindowsAISample.Ext.%(Identity).pdb')" />
+      <StaleExtensionFile Include="@(InactiveExtension -> '$(TargetDir)WindowsAISample.Ext.%(Identity).pri')" />
+      <StaleExtensionDirectory Include="@(InactiveExtension -> '$(TargetDir)WindowsAISample.Ext.%(Identity)')" />
     </ItemGroup>
 
     <Delete Files="@(StaleExtensionFile)" />

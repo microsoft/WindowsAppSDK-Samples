@@ -1,0 +1,28 @@
+// These creation options require Windows App SDK 2.6.6-experimental.
+using var scaler = await VideoScaler.CreateAsync(new VideoScalerCreationOptions
+{
+    Scenario = VideoScalerScenario.TextFocused,
+    ExecutionDevice = VideoScalerExecutionDevice.Automatic,
+    QualityPreference = VideoScalerQualityPreference.Automatic
+});
+
+// Reuse the scaler for subsequent images with the same creation options.
+// ConvertToBgr8ImageBuffer is a helper in this sample, not an SDK method.
+var inputBuffer = inputBitmap.ConvertToBgr8ImageBuffer();
+int outputWidth = checked(inputBitmap.PixelWidth * 2);
+int outputHeight = checked(inputBitmap.PixelHeight * 2);
+int stride = checked(outputWidth * 3);
+uint capacity = checked((uint)(stride * outputHeight));
+var buffer = new Windows.Storage.Streams.Buffer(capacity) { Length = capacity };
+var outputBuffer = ImageBuffer.CreateForBuffer(
+    buffer, ImageBufferPixelFormat.Bgr8, outputWidth, outputHeight, stride);
+
+var result = scaler.ScaleImageBuffer(inputBuffer, outputBuffer, null);
+if (result.Status != VideoScalerStatus.Success)
+{
+    throw new InvalidOperationException($"VideoScaler returned {result.Status}.");
+}
+
+// Only display output after a successful call.
+using var outputBitmap =
+    outputBuffer.ConvertBgr8ImageBufferToBgra8SoftwareBitmap();

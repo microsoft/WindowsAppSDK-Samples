@@ -1,0 +1,59 @@
+﻿<!-- Copyright (c) Microsoft Corporation.
+     Licensed under the MIT License. -->
+<Page
+    x:Class="WindowsAISample.Ext.VideoScaler.VideoScalerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WindowsAISample.Ext.VideoScaler"
+    xmlns:controls="using:WindowsAISample.Controls"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+    <ScrollViewer>
+        <StackPanel Margin="30" Spacing="16">
+            <TextBlock Text="{x:Bind local:VideoScalerStrings.Title}"
+                       Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="{x:Bind local:VideoScalerStrings.Description}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <ComboBox x:Name="ScenarioSelector" Header="{x:Bind local:VideoScalerStrings.Scenario}"
+                          SelectionChanged="CreationSettingsChanged" />
+                <ComboBox x:Name="DeviceSelector" Header="{x:Bind local:VideoScalerStrings.Device}"
+                          SelectionChanged="CreationSettingsChanged" />
+                <ComboBox x:Name="QualitySelector" Header="{x:Bind local:VideoScalerStrings.Quality}"
+                          SelectionChanged="CreationSettingsChanged" />
+            </StackPanel>
+            <TextBlock Text="{x:Bind local:VideoScalerStrings.Guidance}" TextWrapping="Wrap" />
+            <ComboBox x:Name="ScaleSelector" Header="{x:Bind local:VideoScalerStrings.OutputScale}"
+                      SelectedIndex="1" SelectionChanged="OutputScaleChanged">
+                <ComboBoxItem Content="{x:Bind local:VideoScalerStrings.SameSize}" />
+                <ComboBoxItem Content="{x:Bind local:VideoScalerStrings.DoubleSize}" />
+            </ComboBox>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button x:Name="CreateButton" Content="{x:Bind local:VideoScalerStrings.Create}" Click="CreateClicked" />
+                <Button x:Name="LoadButton" Content="{x:Bind local:VideoScalerStrings.Load}" Click="LoadClicked" />
+                <Button x:Name="ScaleButton" Content="{x:Bind local:VideoScalerStrings.Scale}" Click="ScaleClicked" />
+                <Button x:Name="CancelButton" Content="{x:Bind local:VideoScalerStrings.Cancel}" Click="CancelClicked" />
+                <ProgressRing x:Name="Progress" IsActive="False" Width="24" Height="24" Visibility="Collapsed" />
+            </StackPanel>
+            <InfoBar x:Name="Status" IsOpen="True" IsClosable="False" Severity="Informational"
+                     Message="{x:Bind local:VideoScalerStrings.CreateFirst}" />
+            <Grid ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{x:Bind local:VideoScalerStrings.Input}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="InputDimensions" />
+                    <Image x:Name="InputImage" Stretch="Uniform" MaxHeight="400"
+                           AutomationProperties.Name="{x:Bind local:VideoScalerStrings.Input}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock Text="{x:Bind local:VideoScalerStrings.Output}" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="OutputDimensions" />
+                    <Image x:Name="OutputImage" Stretch="Uniform" MaxHeight="400"
+                           AutomationProperties.Name="{x:Bind local:VideoScalerStrings.Output}" />
+                </StackPanel>
+            </Grid>
+            <controls:CodeBlockControl SourceFile="Examples/VideoScalerExperimental.cs.txt" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
