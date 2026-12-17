@@ -14,6 +14,8 @@ This repository hosts samples for the [Windows App SDK](https://github.com/micro
 ### Artificial Intelligence
 
 - [Windows AI sample](Samples/WindowsAIFoundry/cs-winui/):  These samples demonstrate how to use the [Windows AI APIs](https://learn.microsoft.com/windows/ai/apis/), like Phi Silica, Text Extraction (OCR) and Imaging APIs.
+    - [VideoScaler C++/WinRT reference](Samples/WindowsAIFoundry/cpp-console/):
+      Experimental 2.6.6 example of NV12 D3D11 surface processing and PNG output.
 
 - [Windows ML](Samples/WindowsML): These samples demonstrate running hardware-accelerated ONNX models (CPU, GPU, or NPU when available) on Windows using C++, C#, and Python. See the [Windows ML overview](https://learn.microsoft.com/windows/ai/new-windows-ml/overview).
     - [Capture Logs](Samples/WindowsML/capture-logs/): Scripts and profiles for capturing Windows ML diagnostic logs ([docs](https://learn.microsoft.com/windows/ai/new-windows-ml/logs)).

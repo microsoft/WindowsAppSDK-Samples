@@ -1,0 +1,5 @@
+bin/
+obj/
+test-output/
+*.binlog
+scaled.png

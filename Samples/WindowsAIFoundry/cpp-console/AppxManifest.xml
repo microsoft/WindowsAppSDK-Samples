@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package
+    xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+    xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+    xmlns:systemai="http://schemas.microsoft.com/appx/manifest/systemai/windows10"
+    IgnorableNamespaces="uap uap10 rescap systemai">
+  <Identity Name="WindowsAIFoundry.VideoScalerCppSample"
+            Publisher="CN=Fabrikam Corporation, O=Fabrikam Corporation, L=Redmond, S=Washington, C=US"
+            Version="1.0.0.0" />
+  <Properties>
+    <DisplayName>VideoScaler C++ Sample</DisplayName>
+    <PublisherDisplayName>Windows AI Samples</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22621.0" MaxVersionTested="10.0.26226.0" />
+  </Dependencies>
+  <Applications>
+    <Application Id="VideoScalerSample" Executable="VideoScalerSample.exe"
+                 uap10:TrustLevel="mediumIL" uap10:RuntimeBehavior="win32App">
+      <uap:VisualElements DisplayName="VideoScaler C++ Sample"
+                         Description="Experimental VideoScaler D3D11 surface reference"
+                         BackgroundColor="transparent"
+                         Square150x150Logo="Images\Square150x150Logo.scale-200.png"
+                         Square44x44Logo="Images\Square44x44Logo.scale-200.png" />
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+    <systemai:Capability Name="systemAIModels" />
+  </Capabilities>
+</Package>
