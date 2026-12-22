@@ -2,7 +2,6 @@
 # Licensed under the MIT License.
 
 import sys
-from pathlib import Path
 import traceback
 
 # This needs to be alive throughout the lifetime of the application
@@ -21,12 +20,11 @@ class WinML:
             return
         self._initialized = True
 
-        self._fix_winrt_runtime()
-        from winui3.microsoft.windows.applicationmodel.dynamicdependency.bootstrap import (
+        from winrt.microsoft.windows.applicationmodel.dynamicdependency.bootstrap import (
             InitializeOptions,
             initialize
         )
-        import winui3.microsoft.windows.ai.machinelearning as winml
+        import winrt.microsoft.windows.ai.machinelearning as winml
         self._win_app_sdk_handle = initialize(options=InitializeOptions.ON_NO_MATCH_SHOW_UI)
         self._win_app_sdk_handle.__enter__()
         catalog = winml.ExecutionProviderCatalog.get_default()
@@ -42,17 +40,6 @@ class WinML:
     def __del__(self):
         self._providers = None
         self._win_app_sdk_handle.__exit__(None, None, None)
-
-    def _fix_winrt_runtime(self):
-        """
-        This function removes the msvcp140.dll from the winrt-runtime package.
-        So it does not cause issues with other libraries.
-        """
-        from importlib import metadata
-        site_packages_path = Path(str(metadata.distribution('winrt-runtime').locate_file('')))
-        dll_path = site_packages_path / 'winrt' / 'msvcp140.dll'
-        if dll_path.exists():
-            dll_path.unlink()
 
     def register_execution_providers_to_ort(self) -> list[str]:
         import onnxruntime as ort

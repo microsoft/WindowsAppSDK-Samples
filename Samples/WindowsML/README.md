@@ -21,7 +21,8 @@ Windows ML enables high-performance, reliable inferencing of machine learning mo
 - **Windows App SDK 2.1.3** or later
 - **CMake** 3.21 or later (required for CMake samples)
 - **NuGet** CLI (`nuget.exe` on PATH, required for CMake samples)
-- **Python 3.10-3.13** for Python samples on x64 and ARM64 devices
+- **Python 3.11-3.13** for Python samples on x64 and ARM64 devices (the Python
+  sample requires Windows App Runtime 2.7.2)
 
 ## Sample Categories
 
