@@ -18,16 +18,22 @@ extendedZipContent:
 ..\Download-Model.ps1
 ```
 ### Prepare the python environment
-* Create a python environment with Python 3.10 - 3.13
+* Create a python environment with Python 3.11 - 3.13
 * Ensure that your Python installation is not from the Microsoft Store (you can install an unpackaged version from python.org or via winget). The sample depends on using the Windows App SDK dynamic dependency API, which is only valid for unpackaged apps.
 * Install the latest WinML python packages
 ```PowerShell
 .\Install-Requirements.ps1
 ```
-The pinned Windows ML 2.3 package includes the compiled-model compatibility
-APIs used by this sample.
+The sample pins `onnxruntime-windowsml` to the ONNX Runtime version that ships
+with Windows ML in Windows App SDK 2.7.2. It includes the compiled-model
+compatibility APIs used by this sample.
 ### Install WindowsAppRuntime
-Please install the WindowsAppRuntime that matches the version of the python package `wasdk-Microsoft.Windows.ApplicationModel.DynamicDependency.Bootstrap`
+Please install the
+[Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads)
+that matches the version of the python package
+`winrt-Microsoft.WindowsAppRuntime.Bootstrap`. For example, `4!2.7.2` requires
+Windows App Runtime 2.7.2. The `4!` prefix is a Python version epoch and is not
+part of the Windows App SDK version.
 > For experimental or preview WASDK. The version tags `-xxxN` are changed to `.devN` to fit Python's version requirements.
 ### Run the example
 ```PowerShell
